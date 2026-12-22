@@ -9,7 +9,6 @@ import android.webkit.*
 import java.util.Calendar
 
 class MainActivity : Activity() {
-    private var server: Server? = null
     private lateinit var web: WebView
 
     override fun onCreate(b: Bundle?) {
@@ -17,15 +16,44 @@ class MainActivity : Activity() {
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON or
             WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON or
             WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED)
-        server = try { Server(applicationContext).apply { start() } } catch (e: Exception) { null }
+        val server = shared(applicationContext)
         web = WebView(this)
         web.settings.javaScriptEnabled = true
         web.settings.mediaPlaybackRequiresUserGesture = false
-        web.webViewClient = WebViewClient()
+        web.webViewClient = object : WebViewClient() {
+            // Layar TV dilayani langsung dari aplikasi, tidak lewat jaringan
+            override fun shouldInterceptRequest(v: WebView, r: WebResourceRequest): WebResourceResponse? {
+                if (r.url.host != "jws.local") return null
+                val path = r.url.path ?: "/"
+                return try {
+                    when {
+                        path == "/" -> WebResourceResponse("text/html", "utf-8", assets.open("display.html"))
+                        path == "/api/state" -> WebResourceResponse("application/json", "utf-8",
+                            server.state().toString().byteInputStream())
+                        path.startsWith("/img/") -> WebResourceResponse("image/*", null,
+                            java.io.File(filesDir, path.removePrefix("/img/").replace("/", "")).inputStream())
+                        else -> null
+                    }
+                } catch (e: Exception) { null }
+            }
+        }
         web.webChromeClient = WebChromeClient()
         web.addJavascriptInterface(this, "Android")
         setContentView(web)
-        web.loadUrl("http://127.0.0.1:8080/")
+        web.loadUrl("http://jws.local/")
+        web.requestFocus()
+    }
+
+    companion object {
+        private var running: Server? = null
+
+        // Satu server per proses; pindah port bila 8080 dipakai aplikasi lain
+        fun shared(c: Context): Server = running ?: run {
+            for (p in listOf(8080, 8081, 8888, 9090)) {
+                try { return Server(c, p).also { it.start(); running = it } } catch (e: java.io.IOException) { }
+            }
+            Server(c, 0)
+        }
     }
 
     @JavascriptInterface
@@ -57,7 +85,7 @@ class MainActivity : Activity() {
             View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
     }
 
-    override fun onDestroy() { server?.stop(); web.destroy(); super.onDestroy() }
+    override fun onDestroy() { web.destroy(); super.onDestroy() }
 }
 
 class BootReceiver : BroadcastReceiver() {
