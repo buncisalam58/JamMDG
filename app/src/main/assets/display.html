@@ -1,0 +1,97 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}body{width:100vw;height:100vh;overflow:hidden;background:#02120d;color:#fff;font-family:sans-serif}
+.a{position:absolute}.f{display:flex}.col{display:flex;flex-direction:column}
+.box{position:relative;border:.25vw solid #d9b350;border-radius:1.4vw;box-shadow:0 0 1vw rgba(0,0,0,.5),inset 0 0 0 .2vw rgba(255,231,160,.25);padding:1vw;overflow:hidden}
+.box:before,.box:after{content:"❖";position:absolute;color:#f3d37a;font-size:1vw;top:.2vw;left:.4vw}.box:after{left:auto;right:.4vw}
+.g{color:#ffdc6b}.c{text-align:center;justify-content:center;align-items:center}
+.s{left:2vw;right:2vw;top:14vh;bottom:21vh;opacity:0;visibility:hidden;transition:opacity 1s,visibility 1s}.s.on{opacity:1;visibility:visible}
+.pre{white-space:pre-line}.full{width:100%;height:100%}
+#bg{left:0;top:0;width:100%;height:100%;background-position:center;background-repeat:no-repeat}
+#mosque{left:0;bottom:0;width:100%;height:80%;opacity:.3}
+#ov{left:0;top:0;width:100%;height:100%;background:#000;display:none;z-index:9;font-size:5vw;text-align:center}
+#run{white-space:nowrap;display:inline-block;animation:r 30s linear infinite;padding-left:100%}
+@keyframes r{to{transform:translateX(-100%)}}
+</style>
+<div id="bg" class="a"></div>
+<svg id="mosque" class="a" viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice" fill="#d9b350"><path d="M0 150V110H40V40L44 25L48 40V110H90V90Q90 60 130 55V45V55Q170 60 170 90V100H185Q185 50 225 35V20V35Q265 50 265 100H280V90Q300 55 320 90V110H352V30L356 12L360 30V110H400V150Z"/></svg>
+
+<div class="a f" style="left:2vw;right:2vw;top:2vh;height:11vh;justify-content:space-between">
+ <div class="box f" style="align-items:center;width:68vw"><img id="logo" style="height:8vh;margin-right:1vw;display:none">
+  <div><div id="name" class="g" style="font-size:2.8vw;font-weight:bold"></div><div id="address" style="font-size:1.3vw"></div></div></div>
+ <div class="box col c" style="width:26vw;font-size:1.6vw"><div id="agenda"></div><b id="days" class="g"></b></div>
+</div>
+
+<div class="a s f on" id="s0">
+ <div class="col" style="width:32%">
+  <div class="box col c" style="flex:3"><div class="g" style="font-weight:bold"><span id="clock" style="font-size:7vw"></span><span id="sec" style="font-size:2.5vw;vertical-align:top"></span></div>
+   <div id="date" style="font-size:1.7vw"></div><div id="hijri" class="g" style="font-size:1.7vw"></div></div>
+  <div class="box" style="flex:2;margin-top:1vh"><b class="g" style="font-size:1.6vw">Mutiara Hadits</b><div id="hadits" style="font-size:1.25vw"></div></div>
+ </div>
+ <div class="box f" style="width:40%;margin:0 1%"><img id="poster" style="width:50%;height:100%;object-fit:contain;display:none">
+  <div style="flex:1;padding:0 1vw"><b class="g" style="font-size:1.8vw">Info Masjid</b><div id="kajian" class="pre" style="font-size:1.4vw;margin-top:2vh"></div></div></div>
+ <div class="col" style="width:26%">
+  <div class="box col c" style="flex:1"><div id="weather" style="font-size:1.5vw"></div><b id="temp" class="g" style="font-size:3vw"></b><div id="city"></div></div>
+  <div class="box col c" style="flex:2;margin-top:1vh"><div class="g nx" style="font-size:2.2vw"></div><b class="cd" style="font-size:3.6vw"></b></div>
+ </div>
+</div>
+<div class="a s" id="s1"><div class="box col c full"><div class="g nx" style="font-size:4vw"></div><b class="cd" style="font-size:13vw"></b><div style="font-size:2vw">Mari bersiap menunaikan shalat</div></div></div>
+<div class="a s" id="s2"><div class="box f c full">
+ <svg viewBox="-110 -110 220 220" style="height:55vh;width:55vh"><circle r="105" fill="#05301f" stroke="#d9b350" stroke-width="7"/><circle r="94" fill="none" stroke="#d9b350" stroke-dasharray="2 7.8" stroke-width="5"/><path d="M-50-50H50V50H-50ZM0-71L71 0L0 71L-71 0Z" fill="none" stroke="#d9b350" opacity=".35"/><g fill="#ffdc6b" font-size="17" text-anchor="middle"><text y="-68">12</text><text x="74" y="6">3</text><text y="81">6</text><text x="-74" y="6">9</text></g><g stroke="#fff" stroke-linecap="round"><line id="hh" y2="-45" stroke-width="6"/><line id="mh" y2="-68" stroke-width="4"/><line id="sh" y2="-78" stroke="#ffdc6b" stroke-width="1.5"/></g></svg>
+ <div style="margin-left:5vw"><div class="g hj" style="font-size:3vw"></div><div class="g nx" style="font-size:3vw"></div><b class="cd" style="font-size:6vw"></b></div></div></div>
+<div class="a s" id="s3"><div class="box full" style="background:#000"><div id="yt"></div></div></div>
+
+<div class="a f" id="bar" style="left:2vw;right:2vw;bottom:7vh;height:12vh"></div>
+<div class="box a" style="left:2vw;right:2vw;bottom:1vh;height:5vh;padding:0;font-size:2.4vh;line-height:4.4vh;border-left-width:4vw"><span id="run"></span></div>
+<div id="ov" class="a col c"></div>
+
+<script>
+var D,cur=0,since=Date.now(),player,live=false,liveId='',awake=true;
+var N=['Imsak','Subuh','Terbit','Dzuhur','Ashar','Maghrib','Isya'],W=['Subuh','Dzuhur','Ashar','Maghrib','Isya'];
+function $(i){return document.getElementById(i)}
+function all(c,t){[].forEach.call(document.querySelectorAll('.'+c),function(e){e.textContent=t})}
+function p(n){return (n<10?'0':'')+n}
+function hm(t){var d=new Date(t);return p(d.getHours())+':'+p(d.getMinutes())}
+function dur(ms){var s=Math.max(0,Math.ceil(ms/1000));return p(s/3600|0)+':'+p((s/60|0)%60)+':'+p(s%60)}
+function rgba(h,a){var n=parseInt(h.slice(1),16);return 'rgba('+(n>>16)+','+((n>>8)&255)+','+(n&255)+','+a+')'}
+function hijri(now,adj){var f=Math.floor,l=f((now.getTime()-now.getTimezoneOffset()*6e4)/864e5)+2440588+Number(adj)-1948440+10632,n=f((l-1)/10631);l=l-10631*n+354;var j=f((10985-l)/5316)*f(50*l/17719)+f(l/5670)*f(43*l/15238);l=l-f((30-j)/15)*f(17719*j/50)-f(j/16)*f(15238*j/43)+29;var m=f(24*l/709);return (l-f(709*m/24))+' '+['Muharram','Safar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab',"Sya'ban",'Ramadhan','Syawal','Dzulqaidah','Dzulhijjah'][m-1]+' '+(30*n+j-30)+' H'}
+function load(){var x=new XMLHttpRequest();x.open('GET','/api/state');x.onload=function(){D=JSON.parse(x.responseText);apply()};x.send()}
+function apply(){var s=D.s;
+ ['name','address','agenda','kajian','city','weather'].forEach(function(k){$(k).textContent=s[k]});
+ $('temp').textContent=s.temp+'°C';
+ var h=String(s.hadits).split('\n').filter(String);$('hadits').textContent=h[(Date.now()/60000|0)%h.length]||'';
+ var run=s.running+'  •  Pengaturan: '+D.url;if($('run').textContent!=run)$('run').textContent=run;
+ ['logo','poster'].forEach(function(k){if(s[k]){$(k).style.display='block';if($(k).getAttribute('src')!=s[k])$(k).src=s[k]}});
+ var b=$('bg').style,img=s.bgType=='image'&&s.bg;
+ b.background=img?'url('+s.bg+') center/'+(s.bgFit=='fill'?'100% 100%':s.bgFit)+' no-repeat':'linear-gradient('+s.bgColor+','+s.bgColor2+')';
+ $('mosque').style.display=s.bgType=='default'?'block':'none';
+ [].forEach.call(document.querySelectorAll('.box'),function(e){if(!e.querySelector('#yt'))e.style.backgroundColor=rgba(s.boxColor,s.opacity/100)});
+ if(s.live!==liveId){liveId=s.live;initLive()}}
+window.onYouTubeIframeAPIReady=initLive;
+function initLive(){live=false;if(!window.YT||!YT.Player)return;if(player){player.destroy();player=null}if(!liveId)return;
+ player=new YT.Player('yt',{width:'100%',height:'100%',videoId:liveId,playerVars:{autoplay:1,controls:0,playsinline:1},events:{onReady:function(e){e.target.mute();e.target.playVideo()},onStateChange:function(e){if(e.data==1)live=true},onError:function(){live=false}}})}
+function ytApi(){if(window.YT||!navigator.onLine)return;var e=document.createElement('script');e.src='https://www.youtube.com/iframe_api';e.onerror=function(){e.parentNode.removeChild(e)};document.body.appendChild(e)}
+function overlay(html){$('ov').style.display=html===null?'none':'flex';if(html!==null)$('ov').innerHTML=html}
+function tick(){if(!D)return;var s=D.s,now=new Date(),t=now.getTime(),T=D.today;
+ $('clock').textContent=p(now.getHours())+':'+p(now.getMinutes());$('sec').textContent=p(now.getSeconds());
+ $('date').textContent=['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][now.getDay()]+', '+now.getDate()+' '+['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][now.getMonth()]+' '+now.getFullYear();
+ var hj=hijri(now,s.hijri);$('hijri').textContent=hj;all('hj',hj);
+ var a=s.agendaDate?Math.ceil((new Date(s.agendaDate.replace(/-/g,'/'))-t)/864e5):-1;$('days').textContent=a>0?a+' Hari Lagi':a==0?'Hari Ini':'';
+ var next=W.filter(function(n){return T[n]>t})[0],at=next?T[next]:D.tomorrow.Subuh;next=next||'Subuh';
+ all('nx',next+' ('+hm(at)+')');all('cd','-'+dur(at-t));
+ var hi=N.filter(function(n){return T[n]>t})[0]||'Imsak';
+ $('bar').innerHTML=N.map(function(n){return '<div class="box col c" style="flex:1;margin:0 .3vw;background:'+(n==hi?'linear-gradient(#ffe9a0,#c99a2e);color:#173b22':rgba(s.boxColor,s.opacity/100))+'"><div style="font-size:1.3vw">'+(n=='Terbit'?'☀':n=='Maghrib'||n=='Isya'?'☾':'🕌')+' '+n.toUpperCase()+'</div><b style="font-size:2.6vw">'+hm(T[n])+'</b></div>'}).join('');
+ var h=now.getHours()%12,m=now.getMinutes(),sc=now.getSeconds()+now.getMilliseconds()/1000;
+ [['hh',h*30+m/2],['mh',m*6+sc/10],['sh',sc*6]].forEach(function(v){$(v[0]).setAttribute('transform','rotate('+v[1]+')')});
+ // adzan -> iqomah -> shalat
+ var ov=null;W.forEach(function(n){var d=t-T[n],ad=s.adzan*6e4,iq=s['iq'+n]*6e4;
+  if(d<0||d>=ad+iq+s.sholat*6e4)return;
+  ov=d<ad?'<div class="g">ADZAN '+n.toUpperCase()+'</div><div style="font-size:12vw">'+dur(ad-d)+'</div>':d<ad+iq?'<div class="g">IQOMAH '+n.toUpperCase()+'</div><div style="font-size:12vw">'+dur(ad+iq-d)+'</div>':'<div>Lurus dan Rapatkan Shaf<br>Harap Matikan HP</div>'});
+ var test=t-s.test;if(test>=0&&test<2e4)ov='<div class="g">TES '+(test<1e4?'ADZAN':'IQOMAH')+'</div>';
+ var c=hm(t),night=s.off>s.on?(c>=s.off||c<s.on):(c>=s.off&&c<s.on);if(night&&ov===null)ov='';
+ overlay(ov);
+ if(awake==night){awake=!night;if(window.Android)Android.awake(awake,s.on)}
+ var dd=[s.dMain,s.dCount,s.dAnalog,live?s.dLive:0];
+ if(t-since>=dd[cur]*1000){var i=cur,k=0;do{i=(i+1)%4}while(!(dd[i]>0)&&++k<4);if(!(dd[i]>0))i=0;$('s'+cur).classList.remove('on');$('s'+i).classList.add('on');cur=i;since=t}
+ if(player&&player.mute){if(cur==3&&ov===null)player.playVideo()}}
+load();ytApi();setInterval(load,5000);setInterval(ytApi,60000);setInterval(tick,250);
+</script>
