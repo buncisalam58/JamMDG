@@ -9,7 +9,7 @@ import java.io.File
 import java.net.NetworkInterface
 import java.util.*
 
-class Server(private val ctx: Context) : NanoHTTPD(8080) {
+class Server(private val ctx: Context, private val port: Int) : NanoHTTPD(port) {
     private val prefs = ctx.getSharedPreferences("jws", Context.MODE_PRIVATE)
 
     private fun settings(): JSONObject {
@@ -58,20 +58,22 @@ class Server(private val ctx: Context) : NanoHTTPD(8080) {
     private fun asset(n: String) =
         newChunkedResponse(Response.Status.OK, "text/html; charset=utf-8", ctx.assets.open(n))
 
+    fun state(): JSONObject {
+        val s = settings(); s.remove("pin")
+        for (n in listOf("bg", "logo", "poster")) File(ctx.filesDir, n).let {
+            if (it.exists()) s.put(n, "/img/$n?v=${it.lastModified()}")
+        }
+        return JSONObject().put("s", s).put("today", times(s, 0)).put("tomorrow", times(s, 1))
+            .put("url", "http://${ip()}:$port/admin")
+    }
+
     override fun serve(r: IHTTPSession): Response = try {
         val u = r.uri
         val authed = r.headers["x-pin"] == settings().getString("pin")
         when {
             u == "/" -> asset("display.html")
             u == "/admin" -> asset("bo.html")
-            u == "/api/state" -> {
-                val s = settings(); s.remove("pin")
-                for (n in listOf("bg", "logo", "poster")) File(ctx.filesDir, n).let {
-                    if (it.exists()) s.put(n, "/img/$n?v=${it.lastModified()}")
-                }
-                json(JSONObject().put("s", s).put("today", times(s, 0))
-                    .put("tomorrow", times(s, 1)).put("url", "http://${ip()}:8080/admin"))
-            }
+            u == "/api/state" -> json(state())
             u.startsWith("/img/") -> {
                 val f = File(ctx.filesDir, u.removePrefix("/img/"))
                 if (f.name in listOf("bg", "logo", "poster") && f.exists())
