@@ -45,7 +45,7 @@
 <div id="ov" class="a col c"></div>
 
 <script>
-var D,cur=0,since=Date.now(),player,live=false,liveId='',awake=true;
+var D,cur=0,since=Date.now(),player,live=false,liveId='',awake=true,peek=0;
 var N=['Imsak','Subuh','Terbit','Dzuhur','Ashar','Maghrib','Isya'],W=['Subuh','Dzuhur','Ashar','Maghrib','Isya'];
 function $(i){return document.getElementById(i)}
 function all(c,t){[].forEach.call(document.querySelectorAll('.'+c),function(e){e.textContent=t})}
@@ -87,11 +87,11 @@ function tick(){if(!D)return;var s=D.s,now=new Date(),t=now.getTime(),T=D.today;
   if(d<0||d>=ad+iq+s.sholat*6e4)return;
   ov=d<ad?'<div class="g">ADZAN '+n.toUpperCase()+'</div><div style="font-size:12vw">'+dur(ad-d)+'</div>':d<ad+iq?'<div class="g">IQOMAH '+n.toUpperCase()+'</div><div style="font-size:12vw">'+dur(ad+iq-d)+'</div>':'<div>Lurus dan Rapatkan Shaf<br>Harap Matikan HP</div>'});
  var test=t-s.test;if(test>=0&&test<2e4)ov='<div class="g">TES '+(test<1e4?'ADZAN':'IQOMAH')+'</div>';
- var c=hm(t),night=s.off>s.on?(c>=s.off||c<s.on):(c>=s.off&&c<s.on);if(night&&ov===null)ov='';
+ var c=hm(t),night=s.off>s.on?(c>=s.off||c<s.on):(c>=s.off&&c<s.on);night=night&&t>peek;if(night&&ov===null)ov='';
  overlay(ov);
  if(awake==night){awake=!night;if(window.Android)Android.awake(awake,s.on)}
  var dd=[s.dMain,s.dCount,s.dAnalog,live?s.dLive:0];
  if(t-since>=dd[cur]*1000){var i=cur,k=0;do{i=(i+1)%4}while(!(dd[i]>0)&&++k<4);if(!(dd[i]>0))i=0;$('s'+cur).classList.remove('on');$('s'+i).classList.add('on');cur=i;since=t}
  if(player&&player.mute){if(cur==3&&ov===null)player.playVideo()}}
-load();ytApi();setInterval(load,5000);setInterval(ytApi,60000);setInterval(tick,250);
+document.addEventListener("keydown",function(e){if(e.keyCode==13||e.keyCode==23)peek=Date.now()+6e5});load();ytApi();setInterval(load,5000);setInterval(ytApi,60000);setInterval(tick,250);
 </script>
